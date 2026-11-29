@@ -164,7 +164,7 @@ export const mock = {
   getRecipeForEdit: (id) => {
     const r = myRecipes().find((x) => String(x.id) === String(id));
     if (!r) return Promise.reject(new Error('내가 등록한 레시피만 수정할 수 있어요'));
-    return wait({ recipeId: r.id, writerId: 'me', title: r.title, intro: r.intro || '', mainPhoto: r.mainPhoto || '', cookingTime: r.cookingTime, difficulty: r.difficulty, servings: r.servings,
+    return wait({ recipeId: r.id, writerId: 'me', title: r.title, intro: r.intro || '', category: r.category || '', mainPhoto: r.mainPhoto || '', cookingTime: r.cookingTime, difficulty: r.difficulty, servings: r.servings,
       ingredients: r.ingredients.map(({ ingredientId, quantity, unit }) => ({ ingredientId, quantity, unit })),
       steps: r.steps.map((s) => ({ description: s.description, stepPhoto: s.stepPhoto, timerSeconds: s.timerSeconds })) });
   },

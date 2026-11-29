@@ -8,7 +8,8 @@ import PrimaryButton from '../components/PrimaryButton.jsx';
 import { CamI, CheckI, SearchI } from '../components/Icons.jsx';
 
 const UNITS = ['개', 'g', 'ml', '컵', '공기', '큰술', '장', '대', '모', '마리', '약간'];
-const empty = () => ({ mainPhoto: '', title: '', intro: '', cookingTime: 20, difficulty: '쉬움', servings: 2, ingredients: [], steps: [{ text: '', photo: '' }, { text: '', photo: '' }] });
+const CATEGORIES = ['반찬', '밥', '국·찌개', '일품', '면', '간식·음료', '기타'];
+const empty = () => ({ mainPhoto: '', title: '', intro: '', category: '반찬', cookingTime: 20, difficulty: '쉬움', servings: 2, ingredients: [], steps: [{ text: '', photo: '' }, { text: '', photo: '' }] });
 
 // 2 레시피 등록: ① 기본 정보 → ② 재료 입력(표준 재료 선택) → ③ 조리 단계 → ④ 완료
 export default function Register() {
@@ -33,7 +34,7 @@ export default function Register() {
     api.getRecipeForEdit(editId).then((r) => {
       if (api.usingSupabase && user && r.writerId !== user.id) throw new Error('내가 등록한 레시피만 수정할 수 있어요');
       setF({
-        mainPhoto: r.mainPhoto || '', title: r.title, intro: r.intro || '', cookingTime: r.cookingTime, difficulty: r.difficulty, servings: r.servings,
+        mainPhoto: r.mainPhoto || '', title: r.title, intro: r.intro || '', category: r.category || '기타', cookingTime: r.cookingTime, difficulty: r.difficulty, servings: r.servings,
         ingredients: r.ingredients.map((x) => { const i = api.ingredient(x.ingredientId); return { ingredientId: x.ingredientId, name: i.name, emoji: i.emoji, quantity: x.quantity ?? 1, unit: x.unit }; }),
         steps: r.steps.map((s) => ({ text: s.description, photo: s.stepPhoto || '', min: s.timerSeconds ? Math.round(s.timerSeconds / 6) / 10 : 0 })),
       });
@@ -106,6 +107,7 @@ export default function Register() {
             </button>
             <input ref={fileRef} type="file" accept="image/*" hidden onChange={onPhoto} />
             <div className="field"><label htmlFor="title">요리 이름</label><input id="title" value={f.title} onChange={(e) => set('title', e.target.value)} placeholder="예: 감자계란볶음" /></div>
+            <div className="field"><label htmlFor="cat">카테고리</label><select id="cat" value={f.category} onChange={(e) => set('category', e.target.value)}>{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select></div>
             <div className="field"><label htmlFor="intro">한 줄 소개</label><input id="intro" value={f.intro} onChange={(e) => set('intro', e.target.value)} placeholder="예: 냉장고에 있는 재료로 간단하게!" /></div>
             <div className="two">
               <div className="field"><label htmlFor="time">조리 시간(분)</label><input id="time" type="number" min="1" value={f.cookingTime} onChange={(e) => set('cookingTime', Math.max(1, +e.target.value || 1))} /></div>

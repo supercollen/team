@@ -121,7 +121,7 @@ const RecipeService = {
     if (!USE_SUPABASE) return mock.getRecipeForEdit(id);
     const r = must(await sb.from('recipe').select('*, recipe_ingredient(ingredient_id, quantity, unit), recipe_step(step_number, description, step_photo, timer_seconds)').eq('recipe_id', id).single());
     return {
-      recipeId: r.recipe_id, writerId: r.writer_id, title: r.title, intro: r.intro || '', mainPhoto: r.main_photo || '', cookingTime: r.cooking_time, difficulty: r.difficulty, servings: r.servings,
+      recipeId: r.recipe_id, writerId: r.writer_id, title: r.title, intro: r.intro || '', category: r.category || '', mainPhoto: r.main_photo || '', cookingTime: r.cooking_time, difficulty: r.difficulty, servings: r.servings,
       ingredients: r.recipe_ingredient.map((x) => ({ ingredientId: x.ingredient_id, quantity: x.quantity == null ? null : Number(x.quantity), unit: x.unit })),
       steps: r.recipe_step.sort((a, b) => a.step_number - b.step_number).map((s) => ({ description: s.description, stepPhoto: s.step_photo, timerSeconds: s.timer_seconds })),
     };
